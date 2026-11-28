@@ -1,0 +1,114 @@
+:root {
+  color-scheme: light;
+  --bg: #f7f8f6;
+  --text: #1e2930;
+  --muted: #4b5563;
+  --card: #ffffff;
+  --border: #d7dde2;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.page {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 2rem;
+}
+
+.subtitle {
+  margin: 0.1rem 0 1rem;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.map-section {
+  margin: 1.2rem 0;
+}
+
+#map {
+  width: 100%;
+  height: min(72vh, 700px);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: #e8ecef;
+}
+
+section {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+  margin-bottom: 1rem;
+}
+
+section h2 {
+  margin-top: 0;
+}
+
+figure {
+  margin: 1rem 0 0;
+}
+
+figure img {
+  width: 100%;
+  max-width: 640px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+figcaption {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.legend {
+  background: #fff;
+  padding: 0.55rem 0.65rem;
+  border-radius: 7px;
+  border: 1px solid var(--border);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+  font-size: 0.85rem;
+}
+
+.legend .row {
+  display: flex;
+  align-items: center;
+  margin: 0.22rem 0;
+}
+
+.legend i {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  margin-right: 0.5rem;
+  border: 1px solid #6b7280;
+}
+
+.leaflet-popup-content {
+  min-width: 230px;
+}
+
+@media (max-width: 768px) {
+  .page {
+    padding: 0.75rem;
+  }
+
+  #map {
+    height: 62vh;
+  }
+}

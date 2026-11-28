@@ -1,0 +1,34 @@
+{
+  "record_counts": {
+    "pfi_blocks": 6507,
+    "utc_blocks": 6012,
+    "processed_blocks": 6507,
+    "intersection_pieces": 11675
+  },
+  "thresholds": {
+    "median": {
+      "pfi_score": 0.89190937,
+      "canopy_pct_land_est": 27.785980591548544
+    },
+    "mean": {
+      "pfi_score": 0.824621703795912,
+      "canopy_pct_land_est": 31.079136462499406
+    }
+  },
+  "correlation": {
+    "pearson_r": -0.18560836539807068,
+    "spearman_rho": -0.20358732112391553
+  },
+  "quadrants_median": {
+    "High PFI / Low Canopy": 1886,
+    "Low PFI / High Canopy": 1883,
+    "Low PFI / Low Canopy": 1370,
+    "High PFI / High Canopy": 1368
+  },
+  "quadrants_mean": {
+    "High PFI / Low Canopy": 2374,
+    "Low PFI / High Canopy": 1478,
+    "High PFI / High Canopy": 1331,
+    "Low PFI / Low Canopy": 1324
+  }
+}

@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shady Streets | Where Walkability Meets the Canopy</title>
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+      integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+      crossorigin=""
+    />
+    <link rel="stylesheet" href="css/style.css" />
+  </head>
+  <body>
+    <main class="page">
+      <header class="hero">
+        <h1>Shady Streets</h1>
+        <p class="subtitle">Where Walkability Meets the Canopy</p>
+        <p>
+          Washington, DC has many streets that feel easy to walk and many areas with
+          substantial tree cover, but those qualities do not always line up. This
+          project compares two block-level datasets: DDOT's Pedestrian Friendliness
+          Index (PFI) and DC's 2020 Urban Tree Canopy inventory. The goal is simple:
+          map where pedestrian-friendliness and canopy coincide, and where they diverge.
+          The analysis is descriptive, not causal, and treats canopy as land-cover
+          information rather than direct sidewalk shade. The map below is the centerpiece:
+          switch layers, click blocks, and explore where DC looks both walkable and green
+          versus where one dimension appears to outpace the other.
+        </p>
+      </header>
+
+      <section class="map-section">
+        <div id="map" aria-label="Interactive map of PFI and canopy comparison"></div>
+      </section>
+
+      <section class="findings">
+        <h2>Key findings</h2>
+        <ul>
+          <li>
+            Across <span id="block-count">–</span> PFI blocks, the association appears
+            <strong>weakly negative</strong> (Pearson
+            <span id="pearson-r">–</span>, Spearman <span id="spearman-rho">–</span>).
+          </li>
+          <li>
+            Under median thresholds, the largest groups are
+            <strong>High PFI / Low Canopy</strong> and
+            <strong>Low PFI / High Canopy</strong>, suggesting frequent mismatch.
+          </li>
+          <li>
+            Using a mean-threshold sensitivity check changes group sizes, but the
+            mismatch pattern remains visible.
+          </li>
+        </ul>
+        <figure>
+          <img
+            src="images/pfi_canopy_scatter.png"
+            alt="Scatterplot of PFI score against estimated canopy coverage"
+          />
+          <figcaption>PFI versus estimated canopy coverage (area-weighted crosswalk).</figcaption>
+        </figure>
+      </section>
+
+      <section class="interpretation">
+        <h2>Interpretation</h2>
+        <p>
+          The project suggests these two dimensions of urban form are related only
+          modestly, and often in opposite directions at the block level. Some places
+          score well on pedestrian-friendliness while showing relatively lower canopy;
+          others are greener while scoring lower on PFI. This does not mean either
+          condition is good or bad in isolation. It highlights that walkability and canopy
+          are distinct characteristics that can align, but frequently do not.
+        </p>
+      </section>
+
+      <section class="limitations">
+        <h2>Limitations</h2>
+        <ul>
+          <li>PFI is an index, not a direct measure of pedestrian behavior or comfort.</li>
+          <li>Tree canopy is not equivalent to sidewalk shade or thermal exposure.</li>
+          <li>Canopy may be in parks/yards rather than along walking routes.</li>
+          <li>Canopy dataset is 2020; PFI is published separately (2022 update).</li>
+          <li>
+            Datasets do not share a common block ID; canopy values are crosswalked via
+            area-weighted spatial interpolation.
+          </li>
+          <li>Threshold choices affect quadrant counts.</li>
+          <li>Correlation does not imply causation.</li>
+        </ul>
+      </section>
+
+      <section class="methods">
+        <h2>Sources & methods</h2>
+        <p>
+          Sources: DDOT Pedestrian Friendliness Index Census Blocks and Urban Tree
+          Canopy by Census Block in 2020 (DC Open Data/Data.gov). Join approach:
+          area-weighted overlay from UTC blocks to PFI blocks. Main canopy variable:
+          estimated canopy percent of land area on PFI blocks. Quadrants use median
+          thresholds with mean-threshold sensitivity check.
+        </p>
+      </section>
+    </main>
+
+    <script
+      src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+      integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+      crossorigin=""
+    ></script>
+    <script src="js/map.js"></script>
+  </body>
+</html>
